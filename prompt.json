@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "plugin": "zpm-zsh/pr-exec-time-ms",
+  "name": "Execution time (ms)",
+  "description": "How long the last command ran, with millisecond precision, shown when it took at least a set number of milliseconds.",
+  "target": "segment",
+  "side": "right",
+  "alternativeTo": "zpm-zsh/pr-exec-time",
+  "variable": "pr_exec_time_ms",
+  "async": true,
+  "requires": {
+    "plugins": [
+      "zpm-zsh/colors"
+    ]
+  },
+  "settings": {
+    "PR_EXEC_TIME_MS_MIN": {
+      "type": "number",
+      "default": 500,
+      "description": "Show the segment only when the last command ran at least this many milliseconds."
+    }
+  },
+  "variants": [
+    {
+      "id": "short",
+      "description": "Command ran for under a second.",
+      "when": {
+        "duration": "short"
+      },
+      "sample": [
+        {
+          "text": "412ms",
+          "style": [
+            "cyan",
+            "bold"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seconds",
+      "description": "Command ran for one to sixty seconds.",
+      "when": {
+        "duration": "seconds"
+      },
+      "sample": [
+        {
+          "text": "7.2s",
+          "style": [
+            "cyan",
+            "bold"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "minutes",
+      "description": "Command ran for a minute or more.",
+      "when": {
+        "duration": "minutes"
+      },
+      "sample": [
+        {
+          "text": "2m05s",
+          "style": [
+            "cyan",
+            "bold"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hidden",
+      "description": "Last command was faster than PR_EXEC_TIME_MS_MIN.",
+      "sample": []
+    }
+  ]
+}
